@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickMath | Join Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-500 to-indigo-700 min-h-screen flex items-center justify-center p-6">
+
+    <div class="glass max-w-md w-full rounded-3xl shadow-2xl p-8 text-center transition-all hover:scale-[1.01]">
+        <!-- Logo/Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 tracking-tight">
+                QuickMath
+            </h1>
+            <p class="text-gray-500 mt-2 font-medium">Enter your class code to begin</p>
+        </div>
+
+        <!-- Form -->
+        <div class="space-y-4">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="classCode" 
+                    placeholder="Class Code (e.g., lol)" 
+                    class="w-full px-5 py-4 bg-gray-100 border-2 border-transparent rounded-2xl focus:border-blue-500 focus:bg-white focus:outline-none transition-all text-lg font-semibold text-gray-700 placeholder-gray-400"
+                >
+            </div>
+            
+            <button 
+                onclick="handleJoin()" 
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-200 transition-all active:transform active:scale-95"
+            >
+                Join Class
+            </button>
+        </div>
+
+        <!-- Footer Note -->
+        <p id="errorMessage" class="text-red-500 text-sm mt-4 hidden">Invalid class code. Please try again.</p>
+        
+        <div class="mt-8 pt-6 border-t border-gray-100">
+            <p class="text-xs text-gray-400 uppercase tracking-widest font-bold">Secure Education Portal</p>
+        </div>
+    </div>
+
+    <script>
+        function handleJoin() {
+            const codeInput = document.getElementById('classCode').value.trim();
+            const errorMsg = document.getElementById('errorMessage');
+
+            // The Logic: Redirect if code is "lol"
+            if (codeInput === "lol") {
+                window.location.href = "https://westlearn.vercel.app";
+            } else if (codeInput === "") {
+                errorMsg.innerText = "Please enter a code.";
+                errorMsg.classList.remove('hidden');
+            } else {
+                errorMsg.innerText = "Class code not found.";
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        // Allow "Enter" key to submit
+        document.getElementById('classCode').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                handleJoin();
+            }
+        });
+    </script>
+</body>
+</html>
